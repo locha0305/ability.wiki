@@ -31,7 +31,9 @@ ability는 python 3.x와 pygame 1.9.x를 위한 능력자 라이브러리로 :
 > ## 업데이트 로그
 ### v.0.1a
 Entity Updated
-
+### v.0.1.1a
+Projectile Updated
+New variable `self.dir` was updated for Entity
 ***
 > ## 내장 함수
 > ###     set_fps
