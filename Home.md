@@ -69,7 +69,6 @@ self.active
 스킬 클래스는 다음과 같이 작성합니다.
 
     class <스킬 이름>(ability.Skill):
-    
         def __init__(self):
             self.mp = <스킬 사용 비용(마나)>
             self.cooltime = <스킬 재사용 시간(Ms)>
