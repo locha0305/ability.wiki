@@ -14,7 +14,7 @@
     - Entity
     - Projectile
     - Skill
-
+    - t_Entity
 5. 새로운 스킬 만들기
 
 ***
@@ -33,6 +33,11 @@ ability는 python 3.x와 pygame 1.9.x를 위한 능력자 라이브러리로 :
 Entity Updated
 ### v.0.1.1a
 Projectile Updated
+### v0.1b
+Projectile Modified
+Entity `use_skill` method updated
+
+Skill Updated
 
 New variable `self.dir` was updated for Entity
 ***
@@ -50,7 +55,38 @@ pygame에서 메인루프에
 
 와 동일한 fps로 맞추어야 자연스러운 스킬 쿨타임 처리가 가능해집니다.
 
+> ## 내장 클래스
+> ###    Entity
+
+> ## 새로운 스킬 만들기
+스킬에는 다음과 같은 요소가 포함되어야 합니다.
+
+- 변수 : 
+self.mp, self.cooltime
+- 함수 : 
+self.active
+
+스킬 클래스는 다음과 같이 작성합니다.
+
+    class <스킬 이름>(ability.Skill):
+    
+        def __init__(self):
+            self.mp = <스킬 사용 비용(마나)>
+            self.cooltime = <스킬 재사용 시간(Ms)>
+        def active(self, caster):
+            <스킬 발동시 내용, caster는 스킬 시전자>
+
+따라서 나선환을 소환하는 예시 스킬인 a_spiral은
+
+    class a_spiral(ability.Skill):
+        def __init__(self):
+            self.mp = 10
+            self.cooltime = 600
+        def active(self, caster):
+            spiral.add(caster.x + caster.dir * 5, caster.y, caster.dir)
+            spiral.dx = 6
 
 
+이렇게 작성되어 있습니다.
 
 
