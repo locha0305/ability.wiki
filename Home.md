@@ -46,17 +46,55 @@ New variable `self.dir` was updated for Entity
 fps(frame-per-second)의 값을 지정합니다
 
 ability.py를 불러온 뒤에 가장 먼저 실행해야 할 함수이며, 
-`set_fps([fps])`
+`set_fps(<fps>)`
 
 로 사용할 수 있습니다.
 
 pygame에서 메인루프에 
-`clock.tick([fps])`
+`clock.tick(<fps>)`
 
 와 동일한 fps로 맞추어야 자연스러운 스킬 쿨타임 처리가 가능해집니다.
 
 > ## 내장 클래스
 > ###    Entity
+ability에서 Entity는 개체로
+
+- 채력
+- 마나
+- 스킬
+
+을 가지고 있습니다.
+> #### Method
+- self.goto(<x>, <y>)
+
+Entity를 강제로 (x, y)로 보냅니다.
+- self.advance()
+
+Entity를 (x + dx, y + dy)로 보냅니다.
+- self.attach(<스킬 이름>)
+
+Entity에게 특정 스킬을 할당합니다.
+
+이때 스킬은 먼저 attach 한 순으로 self.skill에 저장됩니다.
+- self.detach(<스킬 이름>)
+
+Entity에서 특정 스킬을 제거합니다.
+- self.collide_entity(<엔티티 이름>)
+
+Entity가 다른 엔티티와 충돌하였는지를 판정하여 `boolean` 형식으로 반환합니다.
+- self.collide_projectile(<발사체 이름>)
+
+Entity가 다른 발사체와 충돌하였는지를 판정하여 `boolean` 형식으로 반환합니다.
+- self.use_skill(<스킬 이름>)
+
+특정 스킬을 사용합니다.
+- self.active_cooltime_tick()
+
+스킬의 액티브 시간(쿨타임)을 위에서 정한 fps만큼 줄입니다.
+- self.draw(<스크린>)
+
+스크린에 Entity를 그립니다.
+
 
 > ## 새로운 스킬 만들기
 스킬에는 다음과 같은 요소가 포함되어야 합니다.
