@@ -55,7 +55,7 @@ pygame에서 메인루프에
 `clock.tick(<fps>)`
 
 와 동일한 fps로 맞추어야 자연스러운 스킬 쿨타임 처리가 가능해집니다.
-
+***
 > ## 내장 클래스
 > ###    Entity
 ability에서 Entity는 개체로
@@ -140,6 +140,36 @@ ability에서 Projectile은 발사체로
 - 특정 발사체 오브젝트에 속해있는 것들의 위치정보
 
 를 가지고 있습니다.
+> #### Method
+- `self.add(<x>, <y>, <방향>)`
+
+Projectile 오브젝트에 특정 방향, x, y 값을 갖는 발사체를 추가합니다.
+- `self.destroy(<발사체 번호>)`
+
+특정 발사체를 삭제합니다.
+- `self.goto(<발사체 번호>, <x>, <y>)`
+
+특정 발사체를 강제로 (x, y)로 보냅니다.
+- `self.advance()`
+
+모든 발사체를 (x + dx, y + dy)로 보냅니다.
+- `self.draw(<스크린>)`
+
+모든 발사체를 스크린에 그립니다.
+
+> #### Variables
+- `self.dx`, `self.dy`
+
+Projectile의 x 변화량과 y 변화량
+- `self.position`
+
+Projectile에 속해있는 발사체들의 위치 리스트
+
+각 원소는 `[x, y]`형태로 저장됨
+- `self.image`
+
+Projectile의 이미지
+***
 > ## 새로운 스킬 만들기
 스킬에는 다음과 같은 요소가 포함되어야 합니다.
 
