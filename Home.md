@@ -35,6 +35,7 @@ Entity Updated
 Projectile Updated
 ### v0.1b
 Projectile Modified
+
 Entity `use_skill` method updated
 
 Skill Updated
@@ -65,44 +66,79 @@ ability에서 Entity는 개체로
 
 을 가지고 있습니다.
 > #### Method
-- self.goto(<x>, <y>)
+- `self.goto(<x>, <y>)`
 
 Entity를 강제로 (x, y)로 보냅니다.
-- self.advance()
+- `self.advance()`
 
 Entity를 (x + dx, y + dy)로 보냅니다.
-- self.attach(<스킬 이름>)
+- `self.attach(<스킬 이름>)`
 
 Entity에게 특정 스킬을 할당합니다.
 
 이때 스킬은 먼저 attach 한 순으로 self.skill에 저장됩니다.
-- self.detach(<스킬 이름>)
+- `self.detach(<스킬 이름>)`
 
 Entity에서 특정 스킬을 제거합니다.
-- self.collide_entity(<엔티티 이름>)
+- `self.collide_entity(<엔티티 이름>)`
 
 Entity가 다른 엔티티와 충돌하였는지를 판정하여 `boolean` 형식으로 반환합니다.
-- self.collide_projectile(<발사체 이름>)
+- `self.collide_projectile(<발사체 이름>)`
 
 Entity가 다른 발사체와 충돌하였는지를 판정하여 `boolean` 형식으로 반환합니다.
-- self.use_skill(<스킬 이름>)
+- `self.use_skill(<스킬 이름>)`
 
 특정 스킬을 사용합니다.
-- self.active_cooltime_tick()
+- `self.active_cooltime_tick()`
 
 스킬의 액티브 시간(쿨타임)을 위에서 정한 fps만큼 줄입니다.
-- self.draw(<스크린>)
+- `self.draw(<스크린>)`
 
 스크린에 Entity를 그립니다.
 
+> #### Variables
+- `self.x`, `self.y`
+
+Entity의 x, y 값
+- `self.dx`, `self.dy`
+
+Entity의 x의 변화량과 y의 변화량
+- `self.dir`
+
+Entity의 방향
+
+`Right = 1, Left = -1`
+- `self.hp`
+
+Entity의 채력
+- `self.mp`
+
+Entity의 마나
+- `self.image`
+
+Entity의 이미지
+- `self.skill`
+
+Entity의 스킬 리스트
+- `self.skill_mp`
+
+Entity의 스킬 시전비용(마나) 리스트
+- `self.skill_cooltime`
+
+Entity의 스킬 시전까지 남은 시간(쿨타임) 리스트
+- `self.skill_max_cooltime`
+
+Entity의 각 스킬의 시전시간
+- `self.hitbox`
+
+Entity의 히트박스
 
 > ## 새로운 스킬 만들기
 스킬에는 다음과 같은 요소가 포함되어야 합니다.
 
 - 변수 : 
-self.mp, self.cooltime
-- 함수 : 
-self.active
+`self.mp`, `self.cooltime`
+- 함수 : `self.active()`
 
 스킬 클래스는 다음과 같이 작성합니다.
 
