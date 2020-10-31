@@ -169,6 +169,14 @@ Projectile에 속해있는 발사체들의 위치 리스트
 - `self.image`
 
 Projectile의 이미지
+
+> ###    t_Entity
+ability에서 t_Entity는 태그된 개체로
+
+- 묶여있는 Entity들
+
+을 가지고 있습니다.
+
 ***
 > ## 새로운 스킬 만들기
 스킬에는 다음과 같은 요소가 포함되어야 합니다.
