@@ -40,7 +40,7 @@ Entity `use_skill` method updated
 
 Skill Updated
 New variable `self.dir` was updated for Entity
-### v0.1-release candidate 1
+### v0.1 release candidate 1
 Entity and Projectile modified, should add ALL ENTITY or ALL PROJECTILE tag when __init__
 
 Mainloop(ALL_ENTITY, ALL_PROJECTILE) function added
