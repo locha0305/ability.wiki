@@ -80,6 +80,8 @@ pygame에서 메인루프에
 `clock.tick(<fps>)`
 
 와 동일한 fps로 맞추어야 자연스러운 스킬 쿨타임 처리가 가능해집니다.
+
+ability에선 시간을 `Ms(milli-second, 1s / 1000)`로 계산합니다.
 ***
 > ## 내장 클래스
 > ###    Entity
