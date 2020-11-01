@@ -40,6 +40,17 @@ Entity `use_skill` method updated
 
 Skill Updated
 
+### v0.1-release candidate 1
+Entity and Projectile modified, should add ALL ENTITY or ALL PROJECTILE tag when __init__
+
+Mainloop(ALL_ENTITY, ALL_PROJECTILE) function added
+
+====additional description for Mainloop(this will be removed in future versions)====
+- Destroy Entities that have lower hp than 0
+- Draw Entities and Projectile Automatically
+- Advance Entities and Projectile
+- tick cooltime Automatically for Entities
+
 New variable `self.dir` was updated for Entity
 ***
 > ## 내장 함수
