@@ -66,6 +66,14 @@ Several more candidate might come out after the Beta test.
 
 이 version은 3개의 예시 능력(나선환, 질풍참, 텔레포트)를 포함합니다.
 .zip 파일을 풀어 사용하세요.
+
+### v0.1.1 release candidate 1
+Some minor bug fixed.
+- New Projectile variable self.Penetrate(관통) added, and used in collide_projectile() method in Entity class.
+- New Projectile variable self.damage added
+- Now can use tagged Entity and Projectile while checking for collide.
+
+Basic_ability skills bug fixed.
 ***
 > ## 내장 함수
 > ###     set_fps
